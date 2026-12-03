@@ -11,7 +11,7 @@ use MohamadZatar\DataObjects\Contracts\HydratorContract;
 /**
  * Facade for the Hydrate service.
  *
- * @method static DataObjectContract fill(class-string<DataObjectContract> $class, array<string, mixed> $properties)
+ * @method static T fill<T of DataObjectContract>(class-string<T> $class, array<string, mixed> $properties)
  *
  * @see \MohamadZatar\DataObjects\Hydrator\Hydrate
  */

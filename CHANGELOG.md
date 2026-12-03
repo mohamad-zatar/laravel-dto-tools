@@ -2,6 +2,14 @@
 
 All notable changes to this package are documented in this file.
 
+## [2.1.0] - 2026-12-04
+
+### Added
+
+- `--force` (`-f`) option for `make:dto` to overwrite an existing DTO.
+- Publishable DTO stub: `php artisan vendor:publish --tag=dto-stubs`, also included in Laravel's `php artisan stub:publish`. `make:dto` uses `stubs/dto.stub` from the application when it exists.
+- Generic return type on `fill()` (the contract, `Hydrate` and the `Hydrator` facade), so static analysis and IDEs know which DTO class is returned.
+
 ## [2.0.0] - 2026-12-04
 
 ### Changed
