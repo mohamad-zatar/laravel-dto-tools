@@ -6,12 +6,12 @@ namespace MohamadZatar\DataObjects\Facades;
 
 use Illuminate\Support\Facades\Facade;
 use MohamadZatar\DataObjects\Contracts\DataObjectContract;
-use MohamadZatar\DataObjects\Hydrator\Hydrate;
+use MohamadZatar\DataObjects\Contracts\HydratorContract;
 
 /**
  * Facade for the Hydrate service.
  *
- * @method static DataObjectContract fill(string $class, array $properties)
+ * @method static DataObjectContract fill(class-string<DataObjectContract> $class, array<string, mixed> $properties)
  *
  * @see \MohamadZatar\DataObjects\Hydrator\Hydrate
  */
@@ -24,6 +24,6 @@ final class Hydrator extends Facade
      */
     protected static function getFacadeAccessor(): string
     {
-        return Hydrate::class;
+        return HydratorContract::class;
     }
 }

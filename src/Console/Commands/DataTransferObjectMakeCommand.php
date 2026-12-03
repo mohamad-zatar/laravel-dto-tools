@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MohamadZatar\DataObjects\Console\Commands;
 
 use Illuminate\Console\GeneratorCommand;
-use Illuminate\Support\Str;
 
 final class DataTransferObjectMakeCommand extends GeneratorCommand
 {
@@ -16,18 +15,13 @@ final class DataTransferObjectMakeCommand extends GeneratorCommand
     protected $type = 'Data Transfer Object';
 
     /**
-     * Get the path to the stub file based on PHP version.
+     * Get the path to the stub file.
      *
      * @return string
      */
     protected function getStub(): string
     {
-        $phpVersion = PHP_VERSION;
-        $isReadonlySupported = Str::contains($phpVersion, ['8.2', '8.3']);
-
-        $stubFile = $isReadonlySupported ? 'dto-82.stub' : 'dto.stub';
-
-        return __DIR__ . "/../../../stubs/{$stubFile}";
+        return __DIR__ . '/../../../stubs/dto.stub';
     }
 
     /**
