@@ -4,10 +4,14 @@ This package provides a comprehensive set of tools designed to simplify working 
 It features an artisan command for generating DTOs and includes a facade to facilitate their hydration.
 
 
+## Requirements
+
+- PHP 8.3 or higher
+- Laravel 12 or 13
+
 ## Installation
 
 ```bash
-
 composer require mohamad-zatar/laravel-dto-tools
 ```
 
@@ -19,12 +23,9 @@ To generate a new DTO all you need to do is run the following artisan command:
 php artisan make:dto MyDto
 ```
 
-This will generate the following class: `app/DataObjects/MyDto.php`. By default this class
-will be a `final` class that implements a `DataObjectContract` which enforces a method `toArray` so that you can 
-easily cast your DTOs to arrays.
-
-If you are using PHP 8.2 or 8.3 however, you will by default get a `readonly` class generated, so that you do not have
-to declare each property as readonly.
+This will generate the following class: `app/DataObjects/MyDto.php`. The class is `final readonly`, so you do not
+have to declare each property as readonly, and it implements a `DataObjectContract` which enforces a `toArray` method
+so that you can easily cast your DTOs to arrays.
 
 To work with the hydration functionality you can either use Laravels DI container, or the ready made facade.
 
@@ -42,7 +43,7 @@ class InventoryController
         $model = Model::query()->create(
             attributes: $this->hydrator->fill(
                 class: ModelObject::class,
-                parameters: $request->validated(),
+                properties: $request->validated(),
             )->toArray(),
         );
     }
@@ -59,7 +60,7 @@ class InventoryController
         $model = Model::query()->create(
             attributes: Hydrator::fill(
                 class: ModelObject::class,
-                parameters: $request->validated(),
+                properties: $request->validated(),
             )->toArray(),
         );
     }
