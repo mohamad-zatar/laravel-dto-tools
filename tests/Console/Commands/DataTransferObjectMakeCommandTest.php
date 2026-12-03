@@ -36,3 +36,24 @@ it('generates a final readonly class that implements the contract', function (st
         ->toContain('use MohamadZatar\DataObjects\Contracts\DataObjectContract;')
         ->toContain('public function toArray(): array');
 })->with('classes');
+
+it('does not overwrite an existing DTO without the force option', function () {
+    $this->artisan(DataTransferObjectMakeCommand::class, ['name' => 'Test'])->assertSuccessful();
+    File::put(app_path('DataObjects/Test.php'), '<?php // edited by hand');
+
+    $this->artisan(DataTransferObjectMakeCommand::class, ['name' => 'Test'])
+        ->expectsOutputToContain('already exists');
+
+    expect(File::get(app_path('DataObjects/Test.php')))->toBe('<?php // edited by hand');
+});
+
+it('overwrites an existing DTO with the force option', function () {
+    $this->artisan(DataTransferObjectMakeCommand::class, ['name' => 'Test'])->assertSuccessful();
+    File::put(app_path('DataObjects/Test.php'), '<?php // edited by hand');
+
+    $this->artisan(DataTransferObjectMakeCommand::class, ['name' => 'Test', '--force' => true])
+        ->assertSuccessful();
+
+    expect(File::get(app_path('DataObjects/Test.php')))
+        ->toContain('final readonly class Test implements DataObjectContract');
+});

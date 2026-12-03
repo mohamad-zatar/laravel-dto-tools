@@ -27,6 +27,24 @@ This will generate the following class: `app/DataObjects/MyDto.php`. The class i
 have to declare each property as readonly, and it implements a `DataObjectContract` which enforces a `toArray` method
 so that you can easily cast your DTOs to arrays.
 
+If the file already exists, the command stops so it does not overwrite your changes. Pass `--force` (or `-f`) to
+overwrite it:
+
+```bash
+php artisan make:dto MyDto --force
+```
+
+### Customising the stub
+
+To change the class that `make:dto` generates, publish the stub to `stubs/dto.stub` in your application:
+
+```bash
+php artisan vendor:publish --tag=dto-stubs
+```
+
+The stub is also published when you run Laravel's `php artisan stub:publish`. Once `stubs/dto.stub` exists,
+`make:dto` uses it instead of the package's default.
+
 To work with the hydration functionality you can either use Laravels DI container, or the ready made facade.
 
 Using the container:
@@ -66,6 +84,9 @@ class InventoryController
     }
 }
 ```
+
+`fill()` is typed with generics, so PHPStan and IDEs that read generic docblocks know that
+`Hydrator::fill(class: ModelObject::class, ...)` returns a `ModelObject`, not just a `DataObjectContract`.
 
 ## Object Hydration
 
